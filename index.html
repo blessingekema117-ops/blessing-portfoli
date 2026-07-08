@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blessing Ekema — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0E0E;
+    --bg-alt:#161616;
+    --text:#F2F1EC;
+    --text-dim:#A7A59E;
+    --accent:#C9A227;
+    --line: rgba(242,241,236,0.12);
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --max: 860px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  a:hover{ color: var(--accent); }
+
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection{ background: var(--accent); color: #0E0E0E; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(14,14,14,0.85); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 16px 28px;
+  }
+  .brand{ font-family: var(--display); font-weight:700; font-size: 15px; letter-spacing: 0.02em; }
+  .navlinks{ display:flex; gap: 22px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .navlinks a{ color: var(--text-dim); border-bottom: none; }
+  .navlinks a:hover{ color: var(--accent); }
+
+  /* ---------- hero ---------- */
+  header.hero{ padding: 110px 0 90px; border-bottom: 1px solid var(--line); }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 22px;
+  }
+  .name{
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(42px, 7vw, 76px); line-height: 1.02; margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .role-line{
+    font-family: var(--body); font-weight: 400; font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-dim); max-width: 560px; margin: 22px 0 0;
+  }
+  .hero-links{
+    margin-top: 38px; display:flex; flex-wrap: wrap; gap: 22px;
+    font-family: var(--mono); font-size: 12.5px;
+  }
+  .hero-links a{ color: var(--text); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 70px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .label{
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 34px; display:flex; align-items:center; gap: 14px;
+  }
+  .label::after{ content:""; flex:1; height:1px; background: var(--line); }
+  .label .n{ color: var(--text-dim); }
+
+  /* ---------- about ---------- */
+  .about-text{ max-width: 680px; font-size: 17px; color: var(--text-dim); }
+  .about-text strong{ color: var(--text); font-weight: 600; }
+
+  /* ---------- experience timeline ---------- */
+  .timeline{ position: relative; padding-left: 26px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom: 6px; width:1px; background: var(--line);
+  }
+  .tl-item{ position: relative; padding-bottom: 44px; }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-26px; top:6px; width:9px; height:9px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-head{ display:flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 8px; }
+  .tl-role{ font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--text); }
+  .tl-org{ color: var(--text-dim); font-size: 15px; }
+  .tl-date{
+    margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);
+  }
+  .tl-item ul{ margin: 6px 0 0; padding-left: 18px; }
+  .tl-item li{ margin: 5px 0; color: var(--text-dim); font-size: 15px; }
+  .tl-item li::marker{ color: var(--accent); }
+
+  /* ---------- education ---------- */
+  .edu-row{
+    display:flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  .edu-row:first-child{ border-top:none; padding-top:0; }
+  .edu-school{ font-weight:600; color: var(--text); font-family: var(--display); font-size: 16px; }
+  .edu-degree{ color: var(--text-dim); font-size: 14.5px; }
+  .edu-meta{ font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+
+  /* ---------- skills ---------- */
+  .skills{ display:flex; flex-wrap: wrap; gap: 10px; }
+  .skill{
+    font-family: var(--mono); font-size: 12.5px; padding: 9px 14px;
+    border: 1px solid var(--line); border-radius: 2px; color: var(--text-dim);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .skill:hover{ border-color: var(--accent); color: var(--text); }
+
+  /* ---------- footer ---------- */
+  footer{ padding: 50px 0 70px; }
+  .foot-row{
+    display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 14px;
+  }
+  .foot-name{ font-family: var(--display); font-weight: 600; font-size: 15px; }
+  .foot-links{ display:flex; gap: 20px; font-family: var(--mono); font-size: 12px; }
+  .foot-links a{ color: var(--text-dim); border-bottom: none; }
+  .foot-links a:hover{ color: var(--accent); }
+
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px){
+    .navlinks{ display:none; }
+    .tl-date{ margin-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">BLESSING EKEMA</span>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Mass Communication · Storytelling · Media</p>
+    <h1 class="name">Blessing<br>Ekema</h1>
+    <p class="role-line">Script Writer &amp; Audio Developer at Outlier Studios, with a background spanning news reporting, feature writing, social media management, and photojournalism.</p>
+    <div class="hero-links">
+      <a href="mailto:blessingekema117@gmail.com">blessingekema117@gmail.com</a>
+      <span style="color:var(--text-dim)">University of Ilorin, Nigeria</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="label">About</p>
+    <p class="about-text reveal">
+      <strong>Dynamic Mass Communication undergraduate</strong> with hands-on experience in feature writing, news reporting, content creation, social media management, and photojournalism. Proven ability to craft compelling narratives across print and digital media, collaborate with editorial teams, and deliver engaging content for diverse audiences. Passionate about authentic storytelling and amplifying underrepresented voices.
+    </p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="label">Experience <span class="n">06</span></p>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Script Writer &amp; Audio Developer</span>
+          <span class="tl-org">Outlier Studios</span>
+          <span class="tl-date">Dec 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Develops compelling scripts for audio productions, ensuring narrative clarity and audience engagement.</li>
+          <li>Collaborates with the creative team to shape the tone, pacing, and structure of audio content.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Content Creator &amp; Social Media Manager</span>
+          <span class="tl-org">K21 Media · Intern</span>
+          <span class="tl-date">Apr 2025 – Oct 2025</span>
+        </div>
+        <ul>
+          <li>Analysed content performance for multiple brands and delivered data-driven insights.</li>
+          <li>Shot and produced on-brand visual content for brands managed by the agency.</li>
+          <li>Edited and refined content to align with each brand's voice and aesthetic standards.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Social Media Intern</span>
+          <span class="tl-org">Akwamfon The Brand</span>
+        </div>
+        <ul>
+          <li>Managed and grew the brand's social media presence across key platforms.</li>
+          <li>Developed and scheduled engaging content tailored to target audiences.</li>
+          <li>Monitored analytics and engagement metrics to optimise posting strategy.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">News Story Writer</span>
+          <span class="tl-org">The Community Gazette, University of Ilorin</span>
+          <span class="tl-date">2025</span>
+        </div>
+        <ul>
+          <li>Collaborated with editors, writers, and photographers to deliver timely, accurate stories.</li>
+          <li>Gathered facts, quotes, and insights through research and interviews to produce informative articles.</li>
+          <li>Helped shape the narrative of university life for a broad campus readership.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Feature Story Writer</span>
+          <span class="tl-org">Scoop Magazine &amp; Aperture Magazine, University of Ilorin</span>
+          <span class="tl-date">2023 – 2024</span>
+        </div>
+        <ul>
+          <li>Crafted compelling, human-interest narratives that captured the essence of subjects and events.</li>
+          <li>Uncovered unique perspectives and gave voice to underrepresented stories with clarity and nuance.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <span class="tl-role">Class Teacher</span>
+          <span class="tl-org">Exceeding Great Schools, Addo, Lagos</span>
+          <span class="tl-date">2022 – 2023</span>
+        </div>
+        <ul>
+          <li>Delivered engaging lessons that shaped students' academic and personal development.</li>
+          <li>Coordinated guest appearances and managed student conduct effectively.</li>
+          <li>Worked with colleagues to reinforce ethics and holistic development.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="label">Education</p>
+    <div class="edu-row">
+      <div>
+        <div class="edu-school">University of Ilorin, Nigeria</div>
+        <div class="edu-degree">B.Sc. Mass Communication (In View)</div>
+      </div>
+      <div class="edu-meta">2022 – Present · CGPA 3.61 / 4.0</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-school">Lagos State Model College, Badore, Lagos</div>
+        <div class="edu-degree">Senior Secondary Certificate (WAEC / SSCE)</div>
+      </div>
+      <div class="edu-meta">2020</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="label">Skills</p>
+    <div class="skills">
+      <span class="skill">News Reporting</span>
+      <span class="skill">Feature Writing</span>
+      <span class="skill">Script Writing</span>
+      <span class="skill">Audio Production</span>
+      <span class="skill">Content Creation</span>
+      <span class="skill">Social Media Management</span>
+      <span class="skill">Photojournalism</span>
+      <span class="skill">Broadcast Journalism</span>
+      <span class="skill">Public Speaking</span>
+      <span class="skill">On-Air Communication</span>
+      <span class="skill">Research &amp; Interviews</span>
+      <span class="skill">Team Collaboration</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="foot-name">Blessing Ekema</span>
+      <div class="foot-links">
+        <a href="mailto:blessingekema117@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
